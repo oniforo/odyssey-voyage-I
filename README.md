@@ -1,5 +1,18 @@
 # Voyage I: Federation from Day One
 
+## About this repo
+
+This is my completed implementation of [Apollo GraphQL's Voyage I: Federation from Day One](https://apollographql.com/tutorials/voyage-part1/), part of the Odyssey course track for Apollo's Professional GraphQL Developer certification. The project scaffold, course content, and the rest of this README are provided by Apollo; the federation implementation described below is my own work, completed as part of the course.
+
+### What I implemented
+
+- Converted `subgraph-locations` and `subgraph-reviews` from standalone Apollo servers into federated subgraphs using `buildSubgraphSchema`
+- Defined `Location` as a federated entity (`@key(fields: "id")`) with an `__resolveReference` resolver in `subgraph-locations`
+- Extended the `Location` entity from `subgraph-reviews`, adding `overallRating` and `reviewsForLocation` resolvers, and linking `Review` back to its `Location`
+- Configured the Apollo Router (CORS, environment setup) to compose both subgraphs into a single federated graph
+
+---
+
 Welcome to FlyBy, the companion app of Odyssey Voyage I! You can find the [course lessons and instructions in Odyssey](https://apollographql.com/tutorials/voyage-part1/), Apollo's learning platform.
 
 You can [preview the completed demo app here](https://odyssey-flyby.netlify.app/).
